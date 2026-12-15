@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import type { CollectionData } from "@/types/gallery";
 import { Ico, ICON_PATHS } from "./Icons";
 import { useDict } from "@/components/DictProvider";
+import { artworkSize } from "@/lib/artworkSize";
 
 interface ExhibitSectionProps {
   collection: CollectionData;
@@ -14,12 +15,13 @@ interface ExhibitSectionProps {
 
 export function ExhibitSection({ collection, index }: ExhibitSectionProps) {
   const dict = useDict();
+  const size = artworkSize(collection.medium, dict);
   const { lang } = useParams<{ lang: string }>();
   const videoRef = useRef<HTMLVideoElement>(null);
   const filmRef = useRef<HTMLDivElement>(null);
 
   const num = String(index + 1).padStart(2, "0");
-  const worksCount = collection.cards.filter((c) => c.img).length;
+  const worksCount = collection.workCount ?? collection.cards.filter((c) => c.img).length;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -63,7 +65,7 @@ export function ExhibitSection({ collection, index }: ExhibitSectionProps) {
               />
             ) : (
               <div className="es-film-placeholder">
-                <span className="es-film-label">[ exhibition film ]</span>
+                <span className="es-film-label">[ {dict.exhibit.film} ]</span>
               </div>
             )}
             <div className="es-film-badge">
@@ -77,13 +79,13 @@ export function ExhibitSection({ collection, index }: ExhibitSectionProps) {
           </div>
 
           <div className="es-content">
-            <div className="es-number">No. {num} — {dict.exhibit.currentExhibit}</div>
-            <h2 className="es-title">{collection.name}</h2>
-            <p className="es-desc">{collection.blurb}</p>
+            <div className="es-number">{dict.exhibit.number.replace("{number}", num)} — {dict.exhibit.currentExhibit}</div>
+            <h2 className="es-title">{dict.categories[collection.medium]}</h2>
+            <p className="es-desc">{dict.collectionDescriptions[collection.medium]}{size && <><br />{size}</>}</p>
             <div className="es-stats">
               <div className="es-stat">
                 <div className="es-stat-label">{dict.exhibit.artistLabel}</div>
-                <div className="es-stat-value">Chloe</div>
+                <div className="es-stat-value">{dict.site.artist}</div>
               </div>
               <div className="es-stat">
                 <div className="es-stat-label">{dict.exhibit.worksLabel}</div>

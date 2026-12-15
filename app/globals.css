@@ -1,8 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --void: light-dark(#f5f0e8, #191613);
+  --foreground: light-dark(#16110e, #f5f0e8);
+  --muted: light-dark(#7a6f68, #c5b9ae);
+  --secondary: light-dark(#6b6468, #d2c7be);
+  --caption: light-dark(#9a9090, #bcb0a7);
+  --surface: light-dark(#edeae3, #332d28);
+  --art-mat: light-dark(#e8e3d8, #302a25);
+  --surface-focus: light-dark(#ebe7df, #41382f);
+  --placeholder: light-dark(#b0a89e, #b9ada2);
+  --error: light-dark(#e53e3e, #ff918b);
+  --background: var(--void);
 }
 
 @theme inline {
@@ -13,11 +23,29 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+  :root:not([data-theme="light"]) .theme-to-dark { display: none; }
+  :root:not([data-theme="light"]) .theme-to-light { display: inline; }
 }
+
+:root[data-theme="dark"] { color-scheme: dark; }
+.theme-to-light, :root[data-theme="dark"] .theme-to-dark { display: none; }
+:root[data-theme="dark"] .theme-to-light { display: inline; }
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid light-dark(#c5bab0, #75685d);
+  border-radius: 50%;
+  background: var(--void);
+  color: var(--foreground);
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: currentColor; }
+.gallery-preferences { display: flex; align-items: center; gap: 8px; }
 
 html { overflow-x: clip; }
 body {

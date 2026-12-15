@@ -1,13 +1,15 @@
 {
   "nav": {
+    "lightMode": "Activer le mode clair",
+    "darkMode": "Activer le mode sombre",
     "gallery": "Galerie",
     "backHome": "Retour",
     "openCart": "Ouvrir le panier — {count} article",
     "openCartPlural": "Ouvrir le panier — {count} articles"
   },
   "welcome": {
-    "titleLine1": "Bienvenue dans la",
-    "titleLine2": "Galerie de Chloé",
+    "titleLine1": "Galerie",
+    "titleLine2": "La machine creative",
     "subtitle": "Bienvenue dans la galerie de Chloé. Découvrez ses œuvres et achetez-les directement auprès de l'artiste.",
     "discoverGallery": "Explorer la Galerie",
     "scrollToExplore": "défiler pour explorer",
@@ -19,17 +21,19 @@
     "viewAll": "Tout voir"
   },
   "collection": {
-    "collectionLabel": "collection",
     "awaitingArtwork": "Œuvre à venir",
     "previous": "Précédent",
-    "next": "Suivant"
+    "next": "Suivant",
+    "viewSeries": "Voir la série"
   },
   "exhibit": {
     "currentExhibit": "Exposition en cours",
     "nowShowing": "En ce moment",
     "artistLabel": "Artiste",
     "worksLabel": "Œuvres",
-    "viewInGallery": "Voir en galerie"
+    "viewInGallery": "Voir en galerie",
+    "film": "Film de l’exposition",
+    "number": "Nᵒ {number}"
   },
   "discover": {
     "eyebrow": "Œuvres originales & éditions limitées",
@@ -44,13 +48,20 @@
     "sortNewest": "Plus récent",
     "sortPriceAsc": "Prix : croissant",
     "sortPriceDesc": "Prix : décroissant",
-    "sortArtist": "Artiste A–Z"
+    "sortArtist": "Artiste A–Z",
+    "all": "Tous"
   },
   "cart": {
+    "unitedStates": "États-Unis",
+    "deliveryFee": "Frais de livraison",
     "title": "Votre Panier",
     "empty": "Votre panier est vide.",
     "emptyHint": "Ajoutez une œuvre pour commencer.",
     "subtotal": "Sous-total",
+    "redirecting": "Ouverture du paiement Stripe…",
+    "checkoutError": "Le paiement est indisponible. Veuillez réessayer plus tard.",
+    "paid": "Paiement reçu. Merci pour votre commande.",
+    "unconfirmed": "Nous ne pouvons pas confirmer le statut du paiement.",
     "proceedCheckout": "Passer à la caisse →",
     "checkoutTitle": "Paiement",
     "back": "Panier",
@@ -69,7 +80,7 @@
     "addr2": "Adresse ligne 2",
     "optional": "optionnel",
     "city": "Ville",
-    "stateRegion": "Région / Département",
+    "stateRegion": "Province, territoire ou État",
     "zip": "Code postal",
     "country": "Pays",
     "billing": "Adresse de facturation",
@@ -90,16 +101,43 @@
     "errCardNumber": "Numéro de carte invalide",
     "errInvalid": "Invalide",
     "remove": "Retirer",
-    "close": "Fermer"
+    "close": "Fermer",
+    "canada": "Canada"
+  },
+  "artworkSizes": {
+    "Illustrations": "8,5 × 11 po",
+    "Autocollants": "3,5 × 5 po"
   },
   "artwork": {
     "sold": "Vendu",
     "addedToCart": "Ajouté au panier",
-    "addToCart": "Ajouter {title} au panier"
+    "addToCart": "Ajouter {title} au panier",
+    "original": "Œuvre originale"
   },
   "lang": {
     "current": "FR",
     "other": "EN",
     "otherLocale": "en"
+  },
+  "site": {
+    "brand": "CHLOE",
+    "artist": "Chloe",
+    "title": "Galerie de Chloé — La machine creative"
+  },
+  "categories": {
+    "Illustrations": "Illustrations",
+    "Autocollants": "Autocollants",
+    "Pixel Art": "Pixel art",
+    "Bande dessinée": "Bande dessinée",
+    "Zines": "Zines",
+    "Vetements": "Vêtements"
+  },
+  "collectionDescriptions": {
+    "Illustrations": "Neuf illustrations de Chloe-la machine creative.",
+    "Autocollants": "Huit autocollants de Chloe-la machine creative.",
+    "Pixel Art": "Six œuvres de pixel art de Chloe-la machine creative.",
+    "Bande dessinée": "Une bande dessinée de Chloe-la machine creative.",
+    "Zines": "Mini Zine pour ta date sans lendemain",
+    "Vetements": "Votre sixième style — la dernière salle de la galerie pour le moment."
   }
 }

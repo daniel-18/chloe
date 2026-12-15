@@ -1,9 +1,11 @@
+import type { Medium } from "./gallery";
+
 export interface ArtworkProduct {
   id: string;
   img: string;
   title: string;
   artist: string;
-  medium: string;
+  medium: Medium;
   collection: string;
   price: number;
   edition: string;

@@ -1,13 +1,15 @@
 {
   "nav": {
+    "lightMode": "Switch to light mode",
+    "darkMode": "Switch to dark mode",
     "gallery": "Gallery",
     "backHome": "Back home",
     "openCart": "Open cart — {count} item",
     "openCartPlural": "Open cart — {count} items"
   },
   "welcome": {
-    "titleLine1": "La machine creative",
-    "titleLine2": "Gallery",
+    "titleLine1": "Gallery",
+    "titleLine2": "La machine creative",
     "subtitle": "Welcome to Chloe's Gallery. Discover her artworks and buy them directly from the artist.",
     "discoverGallery": "Discover Gallery",
     "scrollToExplore": "scroll to explore",
@@ -19,17 +21,19 @@
     "viewAll": "View all"
   },
   "collection": {
-    "collectionLabel": "collection",
     "awaitingArtwork": "Awaiting artwork",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "viewSeries": "View Series"
   },
   "exhibit": {
     "currentExhibit": "Current Exhibit",
     "nowShowing": "Now showing",
     "artistLabel": "Artist",
     "worksLabel": "Works",
-    "viewInGallery": "View in gallery"
+    "viewInGallery": "View in gallery",
+    "film": "Exhibition film",
+    "number": "No. {number}"
   },
   "discover": {
     "eyebrow": "Original works & limited editions",
@@ -44,13 +48,20 @@
     "sortNewest": "Newest",
     "sortPriceAsc": "Price: low → high",
     "sortPriceDesc": "Price: high → low",
-    "sortArtist": "Artist A–Z"
+    "sortArtist": "Artist A–Z",
+    "all": "All"
   },
   "cart": {
+    "unitedStates": "United States",
+    "deliveryFee": "Delivery fee",
     "title": "Your Cart",
     "empty": "Your cart is empty.",
     "emptyHint": "Add an artwork to get started.",
     "subtotal": "Subtotal",
+    "redirecting": "Opening Stripe Checkout…",
+    "checkoutError": "Checkout is unavailable. Please try again later.",
+    "paid": "Payment received. Thank you for your order.",
+    "unconfirmed": "We could not confirm your payment status.",
     "proceedCheckout": "Proceed to checkout →",
     "checkoutTitle": "Checkout",
     "back": "Cart",
@@ -90,16 +101,43 @@
     "errCardNumber": "Invalid card number",
     "errInvalid": "Invalid",
     "remove": "Remove",
-    "close": "Close"
+    "close": "Close",
+    "canada": "Canada"
+  },
+  "artworkSizes": {
+    "Illustrations": "8.5 × 11 in",
+    "Autocollants": "3.5 × 5 in"
   },
   "artwork": {
     "sold": "Sold",
     "addedToCart": "Added to cart",
-    "addToCart": "Add {title} to cart"
+    "addToCart": "Add {title} to cart",
+    "original": "Original"
   },
   "lang": {
     "current": "EN",
     "other": "FR",
     "otherLocale": "fr"
+  },
+  "site": {
+    "brand": "CHLOE",
+    "artist": "Chloe",
+    "title": "Chloe’s Gallery — La machine creative"
+  },
+  "categories": {
+    "Illustrations": "Illustrations",
+    "Autocollants": "Stickers",
+    "Pixel Art": "Pixel Art",
+    "Bande dessinée": "Comics",
+    "Zines": "Zines",
+    "Vetements": "Clothing"
+  },
+  "collectionDescriptions": {
+    "Illustrations": "Nine illustrations by Chloe-la machine creative.",
+    "Autocollants": "Eight stickers by Chloe-la machine creative.",
+    "Pixel Art": "Six pixel artworks by Chloe-la machine creative.",
+    "Bande dessinée": "A comic by Chloe-la machine creative.",
+    "Zines": "Mini Zine pour ta date sans lendemain",
+    "Vetements": "Your sixth style — the last room in the gallery, for now."
   }
 }

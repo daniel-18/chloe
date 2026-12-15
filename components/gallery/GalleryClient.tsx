@@ -12,6 +12,7 @@ import { Collection } from "./Collection";
 import { ExhibitSection } from "./ExhibitSection";
 import { Ico, ICON_PATHS } from "./Icons";
 import { useDict } from "@/components/DictProvider";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { LangSwitcher } from "@/components/LangSwitcher";
 
 export function GalleryClient() {
@@ -28,7 +29,7 @@ export function GalleryClient() {
     <div className="folio-root">
       <nav className="hnav">
         <button className="brand" onClick={goHome}>
-          <span className="brandname">CHLOE</span>
+          <span className="brandname">{dict.site.brand}</span>
         </button>
 
         <motion.div
@@ -40,7 +41,10 @@ export function GalleryClient() {
           </Link>
         </motion.div>
 
-        <LangSwitcher />
+        <div className="gallery-preferences">
+          <ThemeToggle />
+          <LangSwitcher />
+        </div>
       </nav>
 
       <div
@@ -58,7 +62,6 @@ export function GalleryClient() {
           <Fragment key={c.id}>
             <Collection
               collection={c}
-              index={i}
               reduced={reduced}
               bindOuter={bind(i, "outer") as (el: HTMLDivElement | null) => void}
               bindMain={bind(i, "main") as (el: HTMLDivElement | null) => void}

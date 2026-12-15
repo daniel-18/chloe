@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Stripe Checkout
+
+Set `STRIPE_SECRET_KEY` in `.env.local` to the secret key from your Stripe sandbox and restart the server. The cart opens Stripe-hosted Checkout using the USD prices in `data/artworks.ts`. On localhost the return URLs use the preview port. For a deployment, also set `SITE_URL` to the public HTTPS origin and configure the key in the hosting environment.
+
+To test, add a work, proceed to checkout, and use a [Stripe sandbox test card](https://docs.stripe.com/testing). A successful return displays confirmation after the server verifies the session. Canceling returns to the cart with its items.
+
+Fulfill paid orders manually from the Stripe Dashboard. Catalog availability is static, so the app does not reserve originals or decrement inventory. Checkout collects a shipping address and adds no shipping fee or automatic tax.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

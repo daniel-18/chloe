@@ -5,23 +5,27 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ARTWORK_CATALOG } from "@/data/artworks";
 import { useCart } from "@/hooks/useCart";
+import type { CartItem } from "@/types/artwork";
 import { useArtworkFilter } from "@/hooks/useArtworkFilter";
 import { ArtworkCard } from "./ArtworkCard";
 import { FilterSidebar } from "./FilterSidebar";
 import { CartDrawer } from "./CartDrawer";
 import { useDict } from "@/components/DictProvider";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { LangSwitcher } from "@/components/LangSwitcher";
 
 interface DiscoverClientProps {
+  restoredCart?: CartItem[];
+  paymentStatus?: "paid" | "unconfirmed";
   /** Medium to pre-select in the filter sidebar, e.g. from `?medium=` */
   initialMedium?: string;
 }
 
-export function DiscoverClient({ initialMedium }: DiscoverClientProps) {
+export function DiscoverClient({ initialMedium, restoredCart = [], paymentStatus }: DiscoverClientProps) {
   const dict = useDict();
   const { lang } = useParams<{ lang: string }>();
-  const [cartOpen, setCartOpen] = useState(false);
-  const { items, count, total, addItem, removeItem, isInCart } = useCart();
+  const [cartOpen, setCartOpen] = useState(restoredCart.length > 0);
+  const { items, count, total, addItem, removeItem, isInCart } = useCart(restoredCart);
   const { medium, setMedium, sort, setSort, mediums, filtered } =
     useArtworkFilter(ARTWORK_CATALOG, initialMedium);
 
@@ -34,12 +38,7 @@ export function DiscoverClient({ initialMedium }: DiscoverClientProps) {
       {/* nav */}
       <nav className="dg-nav">
         <Link href={`/${lang}`} className="dg-logo">
-          <span className="dg-logo-mark">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z" />
-            </svg>
-          </span>
-          <span className="dg-logo-name">CHLOE</span>
+          <span className="dg-logo-name">{dict.site.brand}</span>
         </Link>
 
         <div className="dg-nav-right">
@@ -50,6 +49,7 @@ export function DiscoverClient({ initialMedium }: DiscoverClientProps) {
             <span>{dict.nav.backHome}</span>
           </Link>
 
+          <ThemeToggle />
           <LangSwitcher />
 
           <button
@@ -67,6 +67,7 @@ export function DiscoverClient({ initialMedium }: DiscoverClientProps) {
 
       {/* hero */}
       <header className="dg-hero">
+        {paymentStatus && <p role="status">{dict.cart[paymentStatus]}</p>}
         <p className="dg-hero-eyebrow">{dict.discover.eyebrow}</p>
         <h1>{dict.discover.title}</h1>
         <p>{dict.discover.subtitle}</p>

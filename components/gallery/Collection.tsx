@@ -1,14 +1,15 @@
 "use client";
 
-import { two } from "@/lib/animation";
+import { formatPrice } from "@/lib/prices";
+
 import type { CollectionData } from "@/types/gallery";
 import { BgVideo } from "./BgVideo";
 import { Ico, Social, ICON_PATHS } from "./Icons";
 import { useDict } from "@/components/DictProvider";
+import { artworkSize } from "@/lib/artworkSize";
 
 interface CollectionProps {
   collection: CollectionData;
-  index: number;
   reduced: boolean | null;
   bindOuter: (el: HTMLDivElement | null) => void;
   bindMain: (el: HTMLDivElement | null) => void;
@@ -20,7 +21,6 @@ interface CollectionProps {
 
 export function Collection({
   collection: c,
-  index,
   reduced,
   bindOuter,
   bindMain,
@@ -30,6 +30,7 @@ export function Collection({
   onArrow,
 }: CollectionProps) {
   const dict = useDict();
+  const size = artworkSize(c.medium, dict);
   const arts = (c.cards ?? []).map((x) => ({ ...x }));
   const items: (typeof arts[0] & { accent?: boolean })[] = [...arts];
   items.splice(Math.min(2, items.length), 0, { accent: true });
@@ -41,13 +42,9 @@ export function Collection({
       style={{ "--accent": c.accent } as React.CSSProperties}
     >
       <div className="hsticky">
-        <div className="hbg-accent" aria-hidden="true" />
-        <div className="hbg-scrim" aria-hidden="true" />
 
         <div className="hmain" ref={bindMain}>
-          <p className="hlabel">{c.medium} · {dict.collection.collectionLabel} {two(index)}</p>
-
-          <h2 className="hbigtitle" ref={bindTitle}>{c.name}</h2>
+          <h2 className="hbigtitle" ref={bindTitle}>{dict.categories[c.medium]}</h2>
 
           <div className="htrack-wrap md:mx-12" ref={bindWrap}>
             <div className="htrack" ref={bindTrack}>
@@ -55,10 +52,10 @@ export function Collection({
                 if (item.accent) {
                   return (
                     <div className="hcard hcard-accent" key={"a" + i}>
-                      <span className="ac-label">{c.medium}</span>
-                      <p className="ac-desc">{c.blurb}</p>
+                      <span className="ac-label">{dict.categories[c.medium]}</span>
+                      <p className="ac-desc">{dict.collectionDescriptions[c.medium]}{size && <><br />{size}</>}</p>
                       <span className="ac-spacer" />
-                      <button className="ac-btn">{c.cta}</button>
+                      <button className="ac-btn">{dict.collection.viewSeries}</button>
                     </div>
                   );
                 }
@@ -75,7 +72,7 @@ export function Collection({
                     <img src={item.img} alt={item.title ?? ""} draggable="false" />
                     <div className="hc-cap">
                       <span className="hc-t">{item.title}</span>
-                      <span className="hc-a">{item.artist}</span>
+                      <span className="hc-a">{item.artist}{item.price !== undefined && ` · ${formatPrice(item.price, dict.lang.current.toLowerCase())}`}</span>
                     </div>
                   </div>
                 );
