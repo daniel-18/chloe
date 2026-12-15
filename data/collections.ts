@@ -1,71 +1,116 @@
-import type { ArtCard, CollectionData } from "@/types/gallery";
+import { CATEGORY_PRICES } from "@/lib/prices";
+import type { ArtCard, CollectionData, Medium } from "@/types/gallery";
 import { IMG, HERO_VIDEO, HERO_POSTER } from "./images";
 
 export interface NewArtworkItem {
   img: string;
   title: string;
   artist: string;
-  medium: string;
+  medium: Medium;
 }
 
+export const ILLUSTRATIONS = [
+  "Dystopie",
+  "Tradition",
+  "Dessin femme sur la croix : Rituel",
+  "Schizoïdie",
+  "Constellation",
+  "Alter Ego",
+  "Égrégore",
+  "Transaction",
+  "Magie Noire",
+].map((title, index) => ({
+  price: CATEGORY_PRICES["Illustrations"],
+  img: `/illustrations/${index + 1}.jpg`,
+  title,
+  artist: "Chloe-la machine creative",
+}));
+
+export const AUTOCOLLANTS = [
+  "Égrégore",
+  "Schizoïdie",
+  "Rituel",
+  "Constellation",
+  "Transaction",
+  "Alter Ego",
+  "Magie Noire",
+  "Dystopie",
+].map((title, index) => ({
+  img: `/autocollants/${index + 1}.jpg`,
+  title,
+  artist: "Chloe-la machine creative",
+}));
+
+export const BANDE_DESSINEE = {
+  price: CATEGORY_PRICES["Bande dessinée"],
+  img: "/bande-dessinee/1.jpg",
+  title: "Poubelle à pisse",
+  artist: "Chloe-la machine creative",
+  medium: "Bande dessinée" as const,
+};
+
+const ZINES = [1, 2].map((number) => ({
+  img: `/zines/${number}.jpg`,
+  title: "Mini Zine pour ta date sans lendemain",
+  artist: "Chloe-la machine creative",
+}));
+
+export const PIXEL_ART = [
+  "Kit d'aimants internet/ internet magnets.",
+  "Kit d'aimants among us/ among us magnets",
+  "Kit d'aimants pokemon 2e gen/ 2nd gen pokemon magnets",
+  "Kit d'aimant FNAF/ FNAF magnets",
+  "kit gorillaz",
+  "Kit de sous-verre Sharingan",
+].map((title, index) => ({
+  price: CATEGORY_PRICES["Pixel Art"],
+  img: `/pixel-art/${index + 1}.jpg`,
+  title,
+  artist: "Chloe-la machine creative",
+}));
+
 export const NEW_ARTWORKS: NewArtworkItem[] = [
-  { img: IMG.garden,  title: "Tree of Vigils",   artist: "Ada Vance",      medium: "Illustrations" },
-  { img: IMG.eyemoon, title: "Eclipse",           artist: "Mia Davis",      medium: "Autocollants" },
-  { img: IMG.rabbit,  title: "The Hare-Crowned",  artist: "Eli Marsh",      medium: "Pixel Art" },
-  { img: IMG.bar,     title: "Last Call",         artist: "Nora West",      medium: "Bande dessinée" },
-  { img: IMG.bar,     title: "Last Call",         artist: "Nora West",      medium: "Zines" },
+  { ...ILLUSTRATIONS[0], medium: "Illustrations" },
+  { ...AUTOCOLLANTS[0], medium: "Autocollants" },
+  { ...PIXEL_ART[0], medium: "Pixel Art" },
+  BANDE_DESSINEE,
+  { ...ZINES[0], medium: "Zines" },
   { img: IMG.bar,     title: "Last Call",         artist: "Nora West",      medium: "Vetements" },
 ];
 
 export const COLLECTIONS: CollectionData[] = [
   {
     id: "Illustrations",
-    name: "Illustrations",
     medium: "Illustrations",
     accent: "#ff6a00",
-    blurb: "Eight surreal plates in fine black line — eyes, eclipses, halos and quiet apparitions.",
-    cta: "View Series",
     video: HERO_VIDEO,
     poster: HERO_POSTER,
-    cards: [
-      { img: IMG.garden,  title: "Tree of Vigils",   artist: "Chloe-la machine creative" },
-      { img: IMG.eyemoon, title: "Eclipse",           artist: "Chloe-la machine creative" },
-      { img: IMG.rabbit,  title: "The Hare-Crowned",  artist: "Chloe-la machine creative" },
-      { img: IMG.bar,     title: "Last Call",          artist: "Chloe-la machine creative" },
-      { img: IMG.orbfig,  title: "Among the Saints",  artist: "Chloe-la machine creative" },
-      { img: IMG.octopus, title: "The Deep",           artist: "Chloe-la machine creative" },
-      { img: IMG.youth,   title: "Run",                artist: "Chloe-la machine creative" },
-      { img: IMG.backfig, title: "The Turning",        artist: "Chloe-la machine creative" },
-    ],
+    cards: ILLUSTRATIONS,
   },
   {
-    id: "Autocollants", name: "Autocollants", medium: "Autocollants", accent: "#ff8a1f",
-    blurb: "Your second style. Replace this text, add a background video, and fill the cards.",
-    cta: "View Series", video: null, poster: null,
-    cards: [{}, {}, {}, {}, {}],
+    id: "Autocollants", medium: "Autocollants", accent: "#ff8a1f",
+    video: null, poster: null,
+    cards: AUTOCOLLANTS,
   },
   {
-    id: "Pixel Art", name: "Pixel Art", medium: "Pixel Art", accent: "#ef6c1a",
-    blurb: "Your third style. Each empty card is a slot waiting for an image.",
-    cta: "View Series", video: null, poster: null,
-    cards: [{}, {}, {}, {}, {}],
+    id: "Pixel Art", medium: "Pixel Art", accent: "#ef6c1a",
+    video: null, poster: null,
+    cards: PIXEL_ART,
   },
   {
-    id: "Bande dessinée", name: "Bande dessinée", medium: "Bande dessinée", accent: "#ff9d3c",
-    blurb: "Your fourth style. Give it a name, a mood, and a looping reel.",
-    cta: "View Series", video: null, poster: null,
-    cards: [{}, {}, {}, {}, {}],
+    id: "Bande dessinée", medium: "Bande dessinée", accent: "#ff9d3c",
+    video: "/bande-dessinee/2.mp4", poster: BANDE_DESSINEE.img,
+    cards: [BANDE_DESSINEE],
   },
   {
-    id: "Zines", name: "Zines", medium: "Zines", accent: "#e85d04",
-    blurb: "Your fifth style. Add as many works as you like.",
-    cta: "View Series", video: null, poster: null,
-    cards: [{}, {}, {}, {}, {}],
+    id: "Zines", medium: "Zines", accent: "#e85d04",
+    workCount: 1,
+    video: null, poster: null,
+    cards: ZINES,
   },
   {
-    id: "Vetements", name: "Vetements", medium: "Vetements", accent: "#fb8500",
-    blurb: "Your sixth style — the last room in the gallery, for now.",
-    cta: "View Series", video: null, poster: null,
+    id: "Vetements", medium: "Vetements", accent: "#fb8500",
+    video: null, poster: null,
     cards: [{}, {}, {}, {}, {}],
   },
 ];

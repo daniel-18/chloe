@@ -26,7 +26,7 @@ export function NewArtwork() {
             </div>
             <div className="na-card-body">
               <p className="na-card-title">{item.title}</p>
-              <p className="na-card-artist">{item.artist} · {item.medium}</p>
+              <p className="na-card-artist">{item.artist} · {dict.categories[item.medium]}</p>
             </div>
           </div>
         ))}

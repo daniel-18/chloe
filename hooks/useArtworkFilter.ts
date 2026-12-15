@@ -3,12 +3,14 @@
 import { useState, useMemo } from "react";
 import type { ArtworkProduct, SortKey } from "@/types/artwork";
 
+export type MediumFilter = ArtworkProduct["medium"] | "All";
+
 export interface ArtworkFilterAPI {
-  medium: string;
-  setMedium: (m: string) => void;
+  medium: MediumFilter;
+  setMedium: (m: MediumFilter) => void;
   sort: SortKey;
   setSort: (s: SortKey) => void;
-  mediums: string[];
+  mediums: MediumFilter[];
   filtered: ArtworkProduct[];
 }
 
@@ -18,7 +20,7 @@ export interface ArtworkFilterAPI {
  * and the active-button highlight both work. Falls back to "All" when the
  * request is missing or matches nothing in the catalog.
  */
-function resolveMedium(requested: string | undefined, options: string[]): string {
+function resolveMedium(requested: string | undefined, options: MediumFilter[]): MediumFilter {
   if (!requested) return "All";
   const needle = requested.trim().toLowerCase();
   return options.find((m) => m.toLowerCase() === needle) ?? "All";
@@ -28,7 +30,7 @@ export function useArtworkFilter(
   catalog: ArtworkProduct[],
   initialMedium?: string,
 ): ArtworkFilterAPI {
-  const mediums = useMemo(
+  const mediums = useMemo<MediumFilter[]>(
     () => ["All", ...Array.from(new Set(catalog.map((a) => a.medium)))],
     [catalog],
   );

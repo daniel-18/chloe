@@ -1,7 +1,10 @@
 "use client";
 
+import { formatPrice } from "@/lib/prices";
+
 import type { ArtworkProduct } from "@/types/artwork";
 import { useDict } from "@/components/DictProvider";
+import { artworkSize } from "@/lib/artworkSize";
 
 interface ArtworkCardProps {
   artwork: ArtworkProduct;
@@ -9,11 +12,9 @@ interface ArtworkCardProps {
   onAdd: (artwork: ArtworkProduct) => void;
 }
 
-const fmt = (n: number) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
-
 export function ArtworkCard({ artwork, inCart, onAdd }: ArtworkCardProps) {
   const dict = useDict();
+  const size = artworkSize(artwork.medium, dict);
   return (
     <div className="dg-card">
       <div className="dg-card-img">
@@ -44,12 +45,12 @@ export function ArtworkCard({ artwork, inCart, onAdd }: ArtworkCardProps) {
 
       <div className="dg-card-body">
         <p className="dg-card-title">{artwork.title}</p>
-        <p className="dg-card-artist">{artwork.artist}</p>
+        <p className="dg-card-artist">{artwork.artist}{size && ` · ${size}`}</p>
         <div className="dg-card-foot">
           <span className="dg-card-price">
-            {artwork.inStock ? fmt(artwork.price) : "—"}
+            {artwork.inStock ? formatPrice(artwork.price, dict.lang.current.toLowerCase()) : "—"}
           </span>
-          <span className="dg-card-edition">{artwork.edition}</span>
+          <span className="dg-card-edition">{artwork.edition === "Original" ? dict.artwork.original : artwork.edition}</span>
         </div>
       </div>
     </div>

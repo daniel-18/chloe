@@ -1,12 +1,13 @@
 "use client";
 
+import type { MediumFilter } from "@/hooks/useArtworkFilter";
 import type { SortKey } from "@/types/artwork";
 import { useDict } from "@/components/DictProvider";
 
 interface FilterSidebarProps {
-  mediums: string[];
-  activeMedium: string;
-  onMedium: (m: string) => void;
+  mediums: MediumFilter[];
+  activeMedium: MediumFilter;
+  onMedium: (m: MediumFilter) => void;
   sort: SortKey;
   onSort: (s: SortKey) => void;
 }
@@ -31,7 +32,7 @@ export function FilterSidebar({ mediums, activeMedium, onMedium, sort, onSort }:
             className={`dg-filter-opt${activeMedium === m ? " active" : ""}`}
             onClick={() => onMedium(m)}
           >
-            {m}
+            {m === "All" ? dict.filter.all : dict.categories[m]}
           </button>
         ))}
       </div>
@@ -40,6 +41,7 @@ export function FilterSidebar({ mediums, activeMedium, onMedium, sort, onSort }:
         <span className="dg-filter-heading">{dict.filter.sortBy}</span>
         <select
           className="dg-sort-select"
+          aria-label={dict.filter.sortBy}
           value={sort}
           onChange={(e) => onSort(e.target.value as SortKey)}
         >

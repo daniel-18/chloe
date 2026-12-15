@@ -12,8 +12,8 @@ export interface CartAPI {
   isInCart: (id: string) => boolean;
 }
 
-export function useCart(): CartAPI {
-  const [items, setItems] = useState<CartItem[]>([]);
+export function useCart(initialItems: CartItem[] = []): CartAPI {
+  const [items, setItems] = useState<CartItem[]>(initialItems);
 
   const addItem = useCallback((artwork: ArtworkProduct) => {
     setItems((prev) => {
