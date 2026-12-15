@@ -55,7 +55,7 @@ export function GalleryClient() {
         role="region"
         aria-label={dict.welcome.ariaScroller}
       >
-        <Welcome progress={progress} reduced={reduced} />
+        <Welcome />
         <NewArtwork />
 
         {COLLECTIONS.map((c, i) => (
